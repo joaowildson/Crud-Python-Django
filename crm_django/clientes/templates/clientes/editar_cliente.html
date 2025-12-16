@@ -1,0 +1,32 @@
+{% extends "clientes/base.html" %}
+
+{% block title %}Editar Cliente{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4 text-warning">✏️ Editar Cliente: {{ cliente.nome }}</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome:</label>
+            <input type="text" class="form-control" id="nome" name="nome" placeholder="{{ cliente.nome }}">
+            <div class="form-text">Deixe este campo vazio para manter o nome atual ({{ cliente.nome }}).</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="{{ cliente.email }}">
+            <div class="form-text">Deixe este campo vazio para manter o email atual ({{ cliente.email }}).</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone:</label>
+            <input type="text" class="form-control" id="telefone" name="telefone" placeholder="{{ cliente.telefone }}">
+            <div class="form-text">Deixe este campo vazio para manter o telefone atual ({{ cliente.telefone }}).</div>
+        </div>
+        
+        <button type="submit" class="btn btn-warning me-2">Salvar Edições</button>
+        <a href="{% url 'listar_clientes' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "clientes/base.html" %}
+
+{% block title %}Cadastrar Novo Cliente{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4 text-success">➕ Cadastrar Novo Cliente</h1>
+    
+    <form method="POST" class="needs-validation" novalidate>
+        {% csrf_token %} 
+        
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome:</label>
+            <input type="text" class="form-control" id="nome" name="nome" required>
+            <div class="invalid-feedback">
+                Por favor, informe o nome.
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+            <div class="invalid-feedback">
+                Por favor, informe um email válido.
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone (apenas números):</label>
+            <input type="text" class="form-control" id="telefone" name="telefone" required>
+            <div class="form-text">O sistema limpará o formato, insira apenas os números.</div>
+            <div class="invalid-feedback">
+                Por favor, informe o telefone.
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-success me-2">Cadastrar</button>
+        <a href="{% url 'listar_clientes' %}" class="btn btn-secondary">↩️ Voltar</a>
+    </form>
+{% endblock %}
