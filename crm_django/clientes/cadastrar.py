@@ -4,7 +4,9 @@ import re
 
 def cadastrar_cliente(nome, email, telefone):
     # remove tudo que não for número
-    telefone_limpo = re.sub(r'\D', '', telefone)
+    # telefone_limpo = re.sub(r'\D', '', telefone)
+
+    telefone_limpo = telefone
 
     if not telefone_limpo:
         print("Telefone inválido. Digite apenas números.")
